@@ -1,0 +1,57 @@
+#:import menu menu
+
+<FitLabel@Label>:
+    text_size: self.size
+    halign: "left"
+    valign: "center"
+    font_size: self.width*0.065
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+MainWidget:
+
+<MainWidget>:
+
+    canvas.before:
+        Rectangle:
+            size: self.size
+            source: root.image_source
+
+    menu_widget: menu_widget
+    perspective_point_x: self.width/2
+    perspective_point_y: self.height*0.65
+
+
+    BoxLayout:
+        orientation: 'vertical'
+        pos_hint: {"x": 0.03, "top": 0.98}
+        size_hint: 0.3, 0.25
+        spacing: dp(3)
+        padding: dp(5)
+
+        FitLabel:
+            text: "HIGHEST: " + str(root.highest_score)
+            font_name: root.font_2
+
+        FitLabel:
+            text: "SCORE: " + str(root.score)
+            font_name: root.font_2
+
+        FitLabel:
+            text: "LEVEL: " + str(root.current_level)
+            font_name: root.font_2
+
+        ProgressBar:
+            size_hint: 0.3, 0.3
+            max: root.level_max_score - root.level_min_score
+            value: root.score - root.level_min_score
+
+
+    MenuWidget:
+        id: menu_widget
+
+
