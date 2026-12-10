@@ -16,3 +16,6 @@ __pycache__/
 # Dossiers de compilation de l'APK (buildozer)
 .buildozer/
 bin/
+
+# Meilleur score enregistré par le jeu (propre à chaque joueur)
+game_data.json
