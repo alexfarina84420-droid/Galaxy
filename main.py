@@ -16,7 +16,7 @@ from kivy.properties import NumericProperty, StringProperty, ObjectProperty
 from kivy.graphics.context_instructions import Color
 from kivy.graphics.vertex_instructions import Line, Triangle, Quad
 
-from levels import get_config_level
+from levels import get_config_level, LEVELS_DATA
 from theme import init_theme
 
 Builder.load_file("menu.kv")
@@ -161,6 +161,14 @@ class MainWidget(RelativeLayout):
 
 
     def on_pause(self, widget):
+        # CORRECTION : avant le premier START, le bouton pause n'existe
+        # pas encore (self.pause_button vaut None). Appuyer sur la flèche
+        # haut faisait planter le jeu (AttributeError). On ignore donc la
+        # pause tant que la partie n'a pas commencé.
+        if not self.state_game_has_started:
+            print("NO PAUSE BEFORE START")
+            return
+
         if self.state_game_over:
             print("NO PAUSE DURING GAME OVER")
 
@@ -201,7 +209,15 @@ class MainWidget(RelativeLayout):
         config = get_config_level(self.current_level)
 
         self.level_min_score = config["min_score"]
-        self.level_max_score = config["max_score"]
+        # CORRECTION : le dernier niveau n'a pas de score maximum (None).
+        # Une NumericProperty refuse None, et la barre de progression
+        # (galaxy.kv) fait un calcul avec cette valeur. On met donc
+        # "min + 1" : la barre s'affiche pleine, et on_score ne cherche
+        # plus à monter de niveau (voir le test du dernier niveau).
+        if config["max_score"] is None:
+            self.level_max_score = config["min_score"] + 1
+        else:
+            self.level_max_score = config["max_score"]
         self.SPEED_Y = config["speed_y"]
         if self.current_level != 1:
             self.level_up_music()
@@ -214,7 +230,9 @@ class MainWidget(RelativeLayout):
             self.current_level = 1
             self.apply_config_level()
         else:
-            if self.score >= self.level_max_score:
+            # CORRECTION : on ne monte plus au-delà du dernier niveau
+            dernier_niveau = self.current_level >= len(LEVELS_DATA)
+            if not dernier_niveau and self.score >= self.level_max_score:
                 self.current_level += 1
                 self.apply_config_level()
 

@@ -7,7 +7,10 @@ LEVELS_DATA = [
     },
     {
         "level": 2,
-        "min_score": 300,
+        # CORRECTION : 400 (et non 300), pour commencer là où finit le
+        # niveau 1. Avec 300, la barre de progression du niveau 2
+        # démarrait déjà remplie au quart.
+        "min_score": 400,
         "max_score": 700,
         "speed_y": 1.15
     },
@@ -92,8 +95,16 @@ LEVELS_DATA = [
 ]
 
 def get_config_level(level_number):
-    index = min(level_number, len(LEVELS_DATA) - 1)
-    return LEVELS_DATA[index-1]
+    """Renvoie la configuration d'un niveau (numéro à partir de 1).
+    Au-delà du dernier niveau, renvoie le dernier.
+
+    CORRECTION : l'ancienne version faisait min(level_number, len - 1),
+    puis retirait encore 1. Le niveau 15 n'était donc jamais renvoyé :
+    au-delà de 16 000 points, le jeu restait sur la configuration du
+    niveau 14 (max 16 000) et montait d'un niveau à CHAQUE ligne.
+    """
+    index = min(level_number, len(LEVELS_DATA))
+    return LEVELS_DATA[index - 1]
 
 
 

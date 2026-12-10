@@ -1,0 +1,21 @@
+# Environnement virtuel Python : chacun le recrée chez soi
+# (python -m venv venv, puis pip install kivy)
+venv/
+.venv/
+
+# Fichiers compilés générés automatiquement par Python
+__pycache__/
+*.pyc
+
+# Configuration de l'éditeur (PyCharm / IntelliJ)
+.idea/
+
+# Fichiers système macOS
+.DS_Store
+
+# Dossiers de compilation de l'APK (buildozer)
+.buildozer/
+bin/
+
+# Meilleur score enregistré par le jeu (propre à chaque joueur)
+game_data.json

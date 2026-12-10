@@ -1,73 +1,54 @@
-
 from kivy.core.audio import SoundLoader
 
-stage = 2 #0 / 1 / 2 (voir les different "background" dans les images)
+# ---------------------------------------------------------------------------
+# THÈME DU JEU
+# ---------------------------------------------------------------------------
+# Le jeu n'a plus qu'un seul thème : "Galaxy" (l'ancien thème 1).
+# Ce dictionnaire regroupe tous les chemins vers les fichiers du thème
+# (image de fond, sons, polices) et le titre affiché dans le menu.
+# Pour changer un son ou une image, il suffit de modifier le chemin ici.
+THEME = {
+    "background": "images/background.jpg",
 
-THEME = [
-    {
-        "background": "images/stage_1/background.jpg",
+    "background_music": "audio/music.wav",
+    "introduction": "audio/galaxy.wav",
+    "increase_speed": "audio/increase_speed.wav",
+    "level_up": "audio/level_up.wav",
+    "begin": "audio/begin.wav",
+    "gameover_impact": "audio/gameover_impact.wav",
+    "gameover_voice": "audio/gameover_voice.wav",
+    "restart": "audio/restart.wav",
 
-        "background_music": "audio/stage_1/music.wav",
-        "introduction": "audio/stage_1/galaxy.wav",
-        "increase_speed": "audio/stage_1/increase_speed.wav",
-        "level_up": "audio/stage_1/level_up.wav",
-        "begin": "audio/stage_1/begin.wav",
-        "gameover_impact": "audio/stage_1/gameover_impact.wav",
-        "gameover_voice": "audio/stage_1/gameover_voice.wav",
-        "restart": "audio/stage_1/restart.wav",
+    "font_1": "fonts/font_1.ttf",
+    "font_2": "fonts/font_2.ttf",
 
-        "font_1": "fonts/stage_1/font_1.ttf",
-        "font_2": "fonts/stage_1/font_2.ttf",
+    "menu_title": "G   A   L   A   X   Y"
+}
 
-        "menu_title": "G   A   L   A   X   Y"
-    },
-    {
-        "background": "images/stage_2/background.png",
-
-        "background_music": "audio/stage_2/music.wav",
-        "introduction": "audio/stage_2/blackhole.wav",
-        "increase_speed": "audio/stage_2/increase_speed.wav",
-        "level_up": "audio/stage_2/level_up.wav",
-        "begin": "audio/stage_2/begin.wav",
-        "gameover_impact": "audio/stage_2/gameover_impact.wav",
-        "gameover_voice": "audio/stage_2/gameover_voice.wav",
-        "restart": "audio/stage_2/restart.wav",
-
-        "font_1": "fonts/stage_2/font_1.ttf",
-        "font_2": "fonts/stage_2/font_2.ttf",
-
-        "menu_title": "B  L  A  C  K    H  O  L  E"
-    },
-    {
-        "background": "images/stage_3/background.png",
-
-        "background_music": "audio/stage_3/music.wav",
-        "introduction": "audio/stage_2/blackhole.wav",
-        "increase_speed": "audio/stage_2/increase_speed.wav",
-        "level_up": "audio/stage_2/level_up.wav",
-        "begin": "audio/stage_2/begin.wav",
-        "gameover_impact": "audio/stage_2/gameover_impact.wav",
-        "gameover_voice": "audio/stage_2/gameover_voice.wav",
-        "restart": "audio/stage_2/restart.wav",
-
-        "font_1": "fonts/stage_2/font_1.ttf",
-        "font_2": "fonts/stage_2/font_2.ttf",
-
-        "menu_title": "B  L  A  C  K    H  O  L  E"
-    }
-]
 
 def init_theme(self):
+    """
+    Charge le thème dans le jeu : sons, image de fond, polices et titre.
 
-    self.sound_begin = SoundLoader.load(THEME[stage]["begin"])
-    self.sound_introduction = SoundLoader.load(THEME[stage]["introduction"])
-    self.sound_gameover_impact = SoundLoader.load(THEME[stage]["gameover_impact"])
-    self.sound_gameover_voice = SoundLoader.load(THEME[stage]["gameover_voice"])
-    self.sound_restart = SoundLoader.load(THEME[stage]["restart"])
-    self.sound_level_up = SoundLoader.load(THEME[stage]["level_up"])
-    self.sound_increase_speed = SoundLoader.load(THEME[stage]["increase_speed"])
-    self.sound_background_music = SoundLoader.load(THEME[stage]["background_music"])
+    Cette fonction est "importée" dans MainWidget (voir main.py), donc
+    `self` est l'objet MainWidget : on lui ajoute directement les sons
+    et les chemins dont il a besoin.
 
+    Args:
+        self: l'instance de MainWidget.
+    """
+    # SoundLoader.load() lit un fichier audio et renvoie un objet "son"
+    # qu'on pourra ensuite lancer avec .play() et arrêter avec .stop()
+    self.sound_begin = SoundLoader.load(THEME["begin"])
+    self.sound_introduction = SoundLoader.load(THEME["introduction"])
+    self.sound_gameover_impact = SoundLoader.load(THEME["gameover_impact"])
+    self.sound_gameover_voice = SoundLoader.load(THEME["gameover_voice"])
+    self.sound_restart = SoundLoader.load(THEME["restart"])
+    self.sound_level_up = SoundLoader.load(THEME["level_up"])
+    self.sound_increase_speed = SoundLoader.load(THEME["increase_speed"])
+    self.sound_background_music = SoundLoader.load(THEME["background_music"])
+
+    # Volume de chaque son, entre 0 (muet) et 1 (volume maximum)
     self.sound_background_music.volume = 1
     self.sound_begin.volume = 0.5
     self.sound_introduction.volume = 0.5
@@ -77,19 +58,29 @@ def init_theme(self):
     self.sound_level_up.volume = 0.25
     self.sound_increase_speed.volume = 0.25
 
-    self.image_source = f"{THEME[stage]['background']}"
+    # Chemins utilisés par les fichiers .kv (fond d'écran et polices)
+    self.image_source = THEME["background"]
+    self.font_1 = THEME["font_1"]
+    self.font_2 = THEME["font_2"]
 
-    self.font_1 = f"{THEME[stage]['font_1']}"
-    self.font_2 = f"{THEME[stage]['font_2']}"
-
-    self.menu_title = f"{THEME[stage]['menu_title']}"
+    self.menu_title = THEME["menu_title"]
 
 
 def level_up_music(self):
+    """Joue les deux sons de passage au niveau supérieur."""
     self.sound_increase_speed.play()
     self.sound_level_up.play()
 
 
 def play_voice_game_over(self, dt):
+    """
+    Joue la voix "game over", appelée 1 seconde après la collision
+    (via Clock.schedule_once dans main.py).
+
+    Args:
+        dt: temps écoulé, fourni automatiquement par Kivy (non utilisé).
+    """
+    # On vérifie qu'on est toujours en game over : si le joueur a déjà
+    # relancé une partie entre-temps, on ne joue pas la voix.
     if self.state_game_over:
         self.sound_gameover_voice.play()
