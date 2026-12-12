@@ -29,6 +29,16 @@ Commandes au clavier : flèches gauche / droite pour tourner, flèche
 haut pour mettre en pause. Le meilleur score est enregistré dans
 `game_data.json` (fichier créé au premier lancement, non versionné).
 
+### Problème de son sous Linux (écran noir ou sons muets)
+
+- N'installe pas `ffpyplayer` dans le venv : les versions récentes
+  (4.5.x) ne lisent pas les WAV du jeu (« Channel layout change is not
+  supported »). Sans lui, Kivy utilise son lecteur SDL2 intégré.
+- Avec SDL2, le pilote audio par défaut bloque le jeu sur un écran noir.
+  `main.py` force donc `SDL_AUDIODRIVER=alsa` avant d'importer Kivy : ne
+  pas retirer cette ligne. (Ne pas ajouter `PULSE_LATENCY_MSEC` : ça
+  coupe le son.)
+
 ## Compilation Android (APK)
 
 La compilation se fait sous Linux avec Buildozer :

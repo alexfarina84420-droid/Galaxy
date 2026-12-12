@@ -1,3 +1,10 @@
+import os
+# Sous Linux, le son de Kivy (SDL2) bloque le jeu (écran noir) avec le
+# pilote audio par défaut : on force ALSA, qui passe par PulseAudio/PipeWire.
+# À placer AVANT tout import de Kivy.
+os.environ.setdefault("SDL_AUDIODRIVER", "alsa")
+
+
 from kivy.config import Config
 screen_height = 440
 screen_width = 956
@@ -58,7 +65,6 @@ class MainWidget(RelativeLayout):
     current_offset_x = 0
 
     NB_TILES = 8
-    # TODO tiles_color = Color(0.96, 0.97, 1.00)
     tiles_color = Color(0.78, 0.49, 1.00)
     tiles = []
     tiles_coordinates = []
@@ -114,9 +120,9 @@ class MainWidget(RelativeLayout):
         else:
             self.create_control_buttons()
 
-        Clock.schedule_interval(self.update, 1/90)
-
+        Clock.schedule_interval(self.update, 1/60)
         self.sound_introduction.play()
+
 
     def reset_game(self):
         self.current_offset_y = 0
@@ -417,6 +423,7 @@ class MainWidget(RelativeLayout):
     
 
     def update(self, dt):
+        print(dt)
         time_factor = dt*60
         self.update_vertical_lines()
         self.update_horizontal_lines()
@@ -439,7 +446,6 @@ class MainWidget(RelativeLayout):
 
         if not self.check_ship_collisions() and not self.state_game_over:
            self.state_game_over = True
-           # self.sound_highest_score.play() TODO
            self.sound_background_music.stop()
            self.sound_gameover_impact.play()
 
